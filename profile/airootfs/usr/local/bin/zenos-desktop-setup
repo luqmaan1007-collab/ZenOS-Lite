@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -u
+WALL="/usr/share/backgrounds/zenos/zenos-wallpaper.svg"
+mkdir -p "$HOME/.local/state"
+LOG="$HOME/.local/state/zenos-desktop.log"
+{
+ echo "ZenOS desktop setup: $(date -Is)"
+ if command -v xfconf-query >/dev/null 2>&1; then
+   xfconf-query -c xfce4-desktop -p /backdrop/single-workspace-mode --create -t bool -s false || true
+   while IFS= read -r prop; do
+     [[ "$prop" == *last-image ]] || continue
+     xfconf-query -c xfce4-desktop -p "$prop" --set "$WALL" || true
+   done < <(xfconf-query -c xfce4-desktop -l 2>/dev/null || true)
+   xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitorVGA-1/workspace0/last-image --create -t string -s "$WALL" || true
+   xfdesktop --reload || true
+ fi
+} >>"$LOG" 2>&1
