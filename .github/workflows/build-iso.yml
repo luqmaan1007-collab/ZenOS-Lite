@@ -30,6 +30,8 @@ jobs:
             scripts/build-iso.sh
             scripts/check-iso.sh out/*.iso
           '
+          # mkarchiso runs as root in Docker and leaves output owned by root.
+          sudo chown -R "$(id -u):$(id -g)" out
       - name: Package ISO, USB image and installer in one workflow
         run: |
           ISO="$(find out -maxdepth 1 -type f -name '*.iso' -print -quit)"
