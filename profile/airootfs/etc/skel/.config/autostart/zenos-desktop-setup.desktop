@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ZenOS Desktop Setup
+Comment=Apply ZenOS wallpaper and desktop defaults
+Exec=/usr/local/bin/zenos-desktop-setup
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
