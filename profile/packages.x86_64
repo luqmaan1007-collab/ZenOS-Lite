@@ -15,13 +15,16 @@ mtools
 squashfs-tools
 xorriso
 
-# Lightweight XFCE desktop
+# Xorg and XFCE desktop
 dbus
 polkit
 mesa
 xf86-video-vesa
 xorg-server
 xorg-xinit
+xorg-xrandr
+xterm
+pciutils
 exo
 garcon
 thunar-volman
