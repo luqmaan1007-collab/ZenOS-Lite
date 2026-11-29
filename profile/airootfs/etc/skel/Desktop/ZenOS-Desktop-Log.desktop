@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=ZenOS Desktop Diagnostics
+Comment=Open the graphical startup log
+Exec=xfce4-terminal --command=tail\ -f\ ~/.local/state/zenos-desktop.log
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;
